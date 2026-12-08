@@ -10,6 +10,7 @@
 │   └── tables/          # q1–q5 各问题输出表
 ├── paper/               # LaTeX 报告源码与模板（report.tex / cumcmthesis.cls）
 ├── docs/                # 数据来源与方法说明
+├── data/sample/            # 随仓库附带的练习数据与在线预览
 └── requirements.txt
 ```
 
@@ -17,7 +18,33 @@
 
 输入为 4 份 Excel 附件（附件1–4）及附件5 结果模板，需放在项目根目录 `input_data/` 下；`src/common.py` 以自身位置推导项目根目录，输出写入项目根的 `tables/`、`figures/`、`analysis/`。
 
-> **本仓库不附带任何原始数据、密钥或个人身份信息。** 数据来源、字段口径、获取方式与处理说明见 [`docs/DATA.md`](docs/DATA.md)。
+> **随仓库附带的练习数据已脱敏、合成或来自公开数据集，不含任何个人身份信息、密钥或隐私内容。** 数据来源、字段含义、文件格式与注意事项见 [`docs/DATA.md`](docs/DATA.md)，下载入口见下方「练习数据」。
+
+## 练习数据 · 查看 / 下载
+
+本仓库附带可直接用于练习的数据。在 GitHub 上点开 CSV 可**在线查看表格**，进入文件详情页后用 `Raw` 或 `Download` **下载**；也可以 `git clone` 整个仓库一次性取回。
+
+| 文件 | 格式 | 规模 | 大小 | 性质 |
+|---|---|---|---|---|
+| [`data/sample/附件1.xlsx`](data/sample/附件1.xlsx) | XLSX | 67532 行 × 10 列 | 4722 KB | 竞赛附件（城市级聚合统计） |
+| [`data/sample/附件1_preview.csv`](data/sample/附件1_preview.csv) | CSV | 200 行 × 10 列 | 13 KB | 在线预览（前 200 行） |
+| [`data/sample/附件2.xlsx`](data/sample/附件2.xlsx) | XLSX | 3600 行 × 8 列 | 212 KB | 竞赛附件（城市级聚合统计） |
+| [`data/sample/附件2_preview.csv`](data/sample/附件2_preview.csv) | CSV | 200 行 × 8 列 | 10 KB | 在线预览（前 200 行） |
+| [`data/sample/附件3.xlsx`](data/sample/附件3.xlsx) | XLSX | 55 行 × 3 列 | 13 KB | 竞赛附件（城市级聚合统计） |
+| [`data/sample/附件4.xlsx`](data/sample/附件4.xlsx) | XLSX | 55 行 × 8 列 | 13 KB | 竞赛附件（城市级聚合统计） |
+| [`data/sample/附件5/result1.xlsx`](data/sample/附件5/result1.xlsx) | XLSX | 24 行 × 31 列 | 12 KB | 结果模板 |
+| [`data/sample/附件5/result2.xlsx`](data/sample/附件5/result2.xlsx) | XLSX | 54 行 × 7 列 | 11 KB | 结果模板 |
+
+清单与合规说明见 [`data/sample/README.md`](data/sample/README.md)，完整字段字典见 [`docs/DATA.md`](docs/DATA.md)。
+
+### 放到脚本能读的位置
+
+```bash
+mkdir -p input_data/附件5
+cp data/sample/附件*.xlsx input_data/
+cp data/sample/附件5/*.xlsx input_data/附件5/
+python src/run_all.py
+```
 
 ## 运行 / 使用
 
